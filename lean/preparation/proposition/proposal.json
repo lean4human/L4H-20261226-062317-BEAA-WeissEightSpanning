@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "simple graph",
+      "id": "simple",
+      "lean_fragment": "SimpleGraph (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "spanning subgraphs",
+      "id": "spanning",
+      "lean_fragment": "{H | H ≤ G}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "spanning subgraphs connected",
+      "id": "connected",
+      "lean_fragment": "{H | H ≤ G ∧ H.Connected}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n=8",
+      "id": "order",
+      "lean_fragment": "SimpleGraph (Fin 8)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the path $a-b-c-d$",
+      "id": "initial",
+      "lean_fragment": "(0,1),(1,2),(2,3),(4,0),(4,1),(4,2),(4,3),(5,0),(5,1),(5,2),(5,3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each joined to all four vertices of the path",
+      "id": "join",
+      "lean_fragment": "(4,0),(4,1),(4,2),(4,3),(5,0),(5,1),(5,2),(5,3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "xy,ax,dx,dy,py",
+      "id": "added",
+      "lean_fragment": "(6,7),(0,6),(3,6),(3,7),(4,7)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2^{15}",
+      "id": "count",
+      "lean_fragment": "(weissConnectedSpanning weissExample).ncard = 2 ^ 15",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2^{16}",
+      "id": "total",
+      "lean_fragment": "(weissSpanning weissExample).ncard = 2 ^ 16",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-653660f461d72bd19b78ef608c51d5db5d7aa750",
+  "reading": {
+    "en": {
+      "contribution": "Adding one edge between the two new vertices and four edges to the original graph gives the count at order eight.",
+      "credit": "Philip Weiss gave this graph and its counts. The numerical check in Open Math Agents by cenyejinxi records the same values.",
+      "motivation": "The total number of edge subsets follows from the edge list. Connectivity depends on how the edges meet.",
+      "statement": "For a finite simple undirected graph $G$, a spanning subgraph keeps every vertex and chooses any subset of the edges. Let $s(G)$ count all such choices and $c(G)$ count those that give a connected graph. Distinct edge subsets count separately.\n\nStart with the path $a-b-c-d$ and two more vertices $p,q$. Join each of $p,q$ to all four path vertices. There is no edge $pq$.\n\nAdd two vertices $x,y$ and exactly the edges $xy,ax,dx,dy,py$ to obtain $G$. Then $c(G)=2^{15}$ and $s(G)=2^{16}$.",
+      "title": "Connected spanning subgraphs in the eight vertex example of Weiss"
+    },
+    "zh": {
+      "contribution": "两个新顶点之间的一条边和连回原图的四条边给出八阶实例的计数。",
+      "credit": "Philip Weiss 给出例图和计数。贡献者 cenyejinxi 在 Open Math Agents 记录的数值核对与之相符。",
+      "motivation": "边数决定边子集总数，连通性还取决于边如何连接各顶点。",
+      "statement": "设 $G$ 为有限无向简单图。生成子图保留全部顶点，边集取原边集的任意子集。记所有选法数为 $s(G)$，其中得到连通图的选法数为 $c(G)$。不同边集分别计数。\n\n从路径 $a-b-c-d$ 出发，加入两个顶点 $p,q$，各自连接路径的全部四个顶点。没有边 $pq$。\n\n添两个顶点 $x,y$，新增的边恰为 $xy,ax,dx,dy,py$，得到图 $G$。则 $c(G)=2^{15}$，$s(G)=2^{16}$。",
+      "title": "Weiss 八顶点例图的连通生成子图数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-062317-BEAA-WeissEightSpanning",
+  "review_scope": {
+    "boundary_cases": "All subsets of the given edges are included, including the empty subset and the full graph. No vertices may be deleted.",
+    "correspondence": {
+      "conclusion": "$c(G)=2^{15}$ and $s(G)=2^{16}$.",
+      "correspondence": "The vertex labels in order are a, b, c, d, p, q, x and y. The first eleven edges are those of the path with its two additional common neighbors. The final five are the edge between the new vertices and the four links in the question.",
+      "definitions": "Finite simple undirected graphs on one fixed vertex type at a time. Subgraphs are ordered by edge inclusion on that type. The counts are finite set cardinalities.",
+      "hypotheses": "The graph has exactly the listed vertices and edges. The two orientations specify the same undirected edge.",
+      "reviewer": "site-review-P6UvvM8XG7orpdONAV39KT5FjtgHJRwja8Ms54fAcl0",
+      "scope": "All subsets of the given edges are included, including the empty subset and the full graph. No vertices may be deleted.",
+      "source_statement": "For a finite simple undirected graph $G$, a spanning subgraph keeps every vertex and chooses any subset of the edges. Let $s(G)$ count all such choices and $c(G)$ count those that give a connected graph. Distinct edge subsets count separately.\n\nStart with the path $a-b-c-d$ and two more vertices $p,q$. Join each of $p,q$ to all four path vertices. There is no edge $pq$.\n\nAdd two vertices $x,y$ and exactly the edges $xy,ax,dx,dy,py$ to obtain $G$. Then $c(G)=2^{15}$ and $s(G)=2^{16}$."
+    },
+    "dependencies": "Finite set cardinality, the simple graph order, connectivity and adjacency under a bijection.",
+    "domains": "Finite simple undirected graphs on one fixed vertex type at a time. Subgraphs are ordered by edge inclusion on that type. The counts are finite set cardinalities.",
+    "nonvacuity": "The graph with two vertices and one edge has exactly one connected spanning subgraph out of two. Every explicit edge list defines an undirected graph by symmetrization.",
+    "preparer": "site-publication-653660f461d72bd19b78ef608c51d5db5d7aa750",
+    "reviewer": "site-review-P6UvvM8XG7orpdONAV39KT5FjtgHJRwja8Ms54fAcl0",
+    "source_sha256": "e5d37935452628992b041722dc165d74fbabf0b7b6724406478c77b709c80f79",
+    "target_digest": "f3201ff31e8b6aecbc57b651f9c9fc3a1795fed1919d7cbb70029dfed331be5f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Philip Weiss"
+    ],
+    "locator": "Philip Weiss, MathOverflow 516850, first revision, November 12, 2026, common path construction and the order eight example.",
+    "path": "README.md",
+    "prior_credit": "Philip Weiss gave this graph and its counts. The numerical check in Open Math Agents by cenyejinxi records the same values.",
+    "revision": "653660f461d72bd19b78ef608c51d5db5d7aa750",
+    "sha256": "e5d37935452628992b041722dc165d74fbabf0b7b6724406478c77b709c80f79"
+  },
+  "source_digest": "e5d37935452628992b041722dc165d74fbabf0b7b6724406478c77b709c80f79",
+  "sources": {
+    "README.md": {
+      "sha256": "e5d37935452628992b041722dc165d74fbabf0b7b6724406478c77b709c80f79"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Data.Set.Card\n\ndef weissSpanning {n : ℕ} (G : SimpleGraph (Fin n)) : Set (SimpleGraph (Fin n)) :=\n  {H | H ≤ G}\n\ndef weissConnectedSpanning {n : ℕ} (G : SimpleGraph (Fin n)) : Set (SimpleGraph (Fin n)) :=\n  {H | H ≤ G ∧ H.Connected}\n\ndef weissEdges : List (Fin 8 × Fin 8) :=\n  [(0,1),(1,2),(2,3),(4,0),(4,1),(4,2),(4,3),(5,0),(5,1),(5,2),(5,3),\n     (6,7),(0,6),(3,6),(3,7),(4,7)]\n\ndef weissExample : SimpleGraph (Fin 8) :=\n  SimpleGraph.fromRel (fun x y => (x, y) ∈ weissEdges)\n\ndef wishpool_target_prop : Prop :=\n  (weissConnectedSpanning weissExample).ncard = 2 ^ 15 ∧\n  (weissSpanning weissExample).ncard = 2 ^ 16\n",
+    "state": "preparing",
+    "target_digest": "f3201ff31e8b6aecbc57b651f9c9fc3a1795fed1919d7cbb70029dfed331be5f"
+  },
+  "target_id": "proposition"
+}
