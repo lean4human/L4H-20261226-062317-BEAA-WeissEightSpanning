@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "f3201ff31e8b6aecbc57b651f9c9fc3a1795fed1919d7cbb70029dfed331be5f",
-      "source": {
-        "revision": "653660f461d72bd19b78ef608c51d5db5d7aa750",
-        "path": "README.md",
-        "sha256": "e5d37935452628992b041722dc165d74fbabf0b7b6724406478c77b709c80f79",
-        "authors": [
-          "Philip Weiss"
-        ],
-        "locator": "Philip Weiss, MathOverflow 516850, first revision, November 12, 2026, common path construction and the order eight example.",
-        "prior_credit": "Philip Weiss gave this graph and its counts. The numerical check in Open Math Agents by cenyejinxi records the same values."
-      },
       "reading": {
         "en": {
           "statement": "For a finite simple undirected graph $G$, a spanning subgraph keeps every vertex and chooses any subset of the edges. Let $s(G)$ count all such choices and $c(G)$ count those that give a connected graph. Distinct edge subsets count separately.\n\nStart with the path $a-b-c-d$ and two more vertices $p,q$. Join each of $p,q$ to all four path vertices. There is no edge $pq$.\n\nAdd two vertices $x,y$ and exactly the edges $xy,ax,dx,dy,py$ to obtain $G$. Then $c(G)=2^{15}$ and $s(G)=2^{16}$.",
@@ -35,7 +23,43 @@
           "title": "Weiss 八顶点例图的连通生成子图数",
           "value": "两个新顶点之间的一条边和连回原图的四条边给出八阶实例的计数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "All subsets of the given edges are included, including the empty subset and the full graph. No vertices may be deleted.",
+        "correspondence": {
+          "conclusion": "$c(G)=2^{15}$ and $s(G)=2^{16}$.",
+          "correspondence": "The vertex labels in order are a, b, c, d, p, q, x and y. The first eleven edges are those of the path with its two additional common neighbors. The final five are the edge between the new vertices and the four links in the question.",
+          "definitions": "Finite simple undirected graphs on one fixed vertex type at a time. Subgraphs are ordered by edge inclusion on that type. The counts are finite set cardinalities.",
+          "hypotheses": "The graph has exactly the listed vertices and edges. The two orientations specify the same undirected edge.",
+          "reviewer": "site-review-P6UvvM8XG7orpdONAV39KT5FjtgHJRwja8Ms54fAcl0",
+          "scope": "All subsets of the given edges are included, including the empty subset and the full graph. No vertices may be deleted.",
+          "source_statement": "For a finite simple undirected graph $G$, a spanning subgraph keeps every vertex and chooses any subset of the edges. Let $s(G)$ count all such choices and $c(G)$ count those that give a connected graph. Distinct edge subsets count separately.\n\nStart with the path $a-b-c-d$ and two more vertices $p,q$. Join each of $p,q$ to all four path vertices. There is no edge $pq$.\n\nAdd two vertices $x,y$ and exactly the edges $xy,ax,dx,dy,py$ to obtain $G$. Then $c(G)=2^{15}$ and $s(G)=2^{16}$."
+        },
+        "dependencies": "Finite set cardinality, the simple graph order, connectivity and adjacency under a bijection.",
+        "domains": "Finite simple undirected graphs on one fixed vertex type at a time. Subgraphs are ordered by edge inclusion on that type. The counts are finite set cardinalities.",
+        "evidence": {
+          "audit_sha256": "81484c231612c3ad5ffd5577d75dce5079cabe313ed7d83bfc6cdd2fc9428778",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5003eb99f65b8a18b2fe0e4a95b8a349b1446c1ad80344b6cfaa437f82f87f6f"
+        },
+        "nonvacuity": "The graph with two vertices and one edge has exactly one connected spanning subgraph out of two. Every explicit edge list defines an undirected graph by symmetrization.",
+        "preparer": "site-publication-653660f461d72bd19b78ef608c51d5db5d7aa750",
+        "reviewer": "site-review-P6UvvM8XG7orpdONAV39KT5FjtgHJRwja8Ms54fAcl0",
+        "source_sha256": "e5d37935452628992b041722dc165d74fbabf0b7b6724406478c77b709c80f79",
+        "target_digest": "f3201ff31e8b6aecbc57b651f9c9fc3a1795fed1919d7cbb70029dfed331be5f"
+      },
+      "source": {
+        "authors": [
+          "Philip Weiss"
+        ],
+        "locator": "Philip Weiss, MathOverflow 516850, first revision, November 12, 2026, common path construction and the order eight example.",
+        "path": "README.md",
+        "prior_credit": "Philip Weiss gave this graph and its counts. The numerical check in Open Math Agents by cenyejinxi records the same values.",
+        "revision": "653660f461d72bd19b78ef608c51d5db5d7aa750",
+        "sha256": "e5d37935452628992b041722dc165d74fbabf0b7b6724406478c77b709c80f79"
+      },
+      "state": "ready",
+      "target_digest": "f3201ff31e8b6aecbc57b651f9c9fc3a1795fed1919d7cbb70029dfed331be5f"
     }
   }
 }

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-vertex graph is permitted and has no edges. A zero-vertex graph cannot affect infinitude.",
+      "clause": "simple",
+      "conclusion": "The answer therefore concerns finite simple undirected graphs at the stated orders.",
+      "definitions": "SimpleGraph adjacency is symmetric and irreflexive. It cannot represent parallel edges.",
+      "dependencies": "SimpleGraph and Fin give the graph carrier and exact notion of adjacency.",
+      "hypotheses": "A natural number fixes the number of vertices, with each vertex labeled by an element of Fin n.",
+      "nonvacuity": "A single edge on two vertices is an eligible simple graph.",
+      "quantifiers": "The arbitrary graph variables range over every simple graph on the finite vertex labels.",
+      "scope_and_credit": "This is the domain of Philip Weiss's MathOverflow question and its printed examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty edge subset and full edge subset are both included in the total.",
+      "clause": "spanning",
+      "conclusion": "The count includes one graph for every retained subset of the original unordered edges.",
+      "definitions": "Graph order H ≤ G means that every edge in H is an edge in G.",
+      "dependencies": "An undirected graph is determined by its unordered edge set, so there are two choices per edge.",
+      "hypotheses": "The vertex set is fixed, including vertices isolated by the edge deletions.",
+      "nonvacuity": "The one-edge graph has a spanning graph with the edge and a spanning graph without it.",
+      "quantifiers": "The collection ranges over all graphs on the same finite vertex set whose adjacencies occur in G.",
+      "scope_and_credit": "The inclusion relation encodes Weiss's phrase spanning subgraph without changing the vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edgeless one-vertex graph is connected, while deleting the only edge of a two-vertex graph disconnects it.",
+      "clause": "connected",
+      "conclusion": "The cardinality counts precisely the connected spanning subgraphs.",
+      "definitions": "Mathlib Connected requires a nonempty vertex set with a walk joining each pair of vertices.",
+      "dependencies": "The sets being counted are finite. Nat-valued set cardinality therefore gives their literal sizes.",
+      "hypotheses": "Each counted graph still has the original vertices and only edges retained from G.",
+      "nonvacuity": "All four connecting subgraphs of the triangle can be listed as three paths and the triangle itself.",
+      "quantifiers": "The connected count ranges over the same subgraphs with an additional connectedness condition.",
+      "scope_and_credit": "This is Weiss's connected spanning count and agrees with the edge-subset convention in the later literature.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unused edges are excluded by the list membership definition. The vertex set is retained when taking subgraphs.",
+      "clause": "order",
+      "conclusion": "The declaration compares cardinalities of this one explicit graph on 8 vertices.",
+      "definitions": "The declared example uses SimpleGraph.fromRel on the exact edge list, with symmetry and exclusion of loops.",
+      "dependencies": "The carrier size and adjacency from Mathlib's SimpleGraph determine the complete graph input.",
+      "hypotheses": "All named vertices are distinct and each listed edge connects unequal labels.",
+      "nonvacuity": "The independently rebuilt graph uses all 8 labels and has 16 edges.",
+      "quantifiers": "The vertex carrier is fixed to Fin 8, with one label for every named vertex in the construction.",
+      "scope_and_credit": "The numbering relabels the order and shape fixed in the order 8 example in Weiss's fixed first revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only consecutive vertices along the path are linked within the path core; each triangle of the prism is complete.",
+      "clause": "initial",
+      "conclusion": "Every original edge is retained in the final graph, giving the construction's required induced core.",
+      "definitions": "The initial edge list describes a four-vertex path with both extra core vertices joined to all path vertices.",
+      "dependencies": "The edge-list relation includes both orientations of a listed edge through SimpleGraph.fromRel.",
+      "hypotheses": "No other edge is present in the core; for the path core the two universal-to-path vertices are nonadjacent.",
+      "nonvacuity": "Taking the indicated endpoints in the exact edge list reconstructs each core from its named vertices.",
+      "quantifiers": "All original block vertices have assigned labels before the new vertices are added.",
+      "scope_and_credit": "The core is the one used in the order 8 example in Weiss's fixed first revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no chord among nonconsecutive path vertices or edge between the two join vertices.",
+      "clause": "join",
+      "conclusion": "This gives eleven edges in the common six-vertex core of both constructions.",
+      "definitions": "The eight joins in the listed core are the Cartesian product of those two labels and the four path labels.",
+      "dependencies": "Set membership in the data determines every adjacency of the induced six-vertex graph.",
+      "hypotheses": "There is no edge between the two added core vertices. The three original path edges remain.",
+      "nonvacuity": "The independently transcribed list contains each of the eleven edges of this core.",
+      "quantifiers": "Each of the two original added core vertices is adjacent to every one of the four path vertices.",
+      "scope_and_credit": "This is the common path construction in the paragraph introducing orders eight and nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Symmetry accounts for the reversed order of an edge. It adds no further unordered edge.",
+      "clause": "added",
+      "conclusion": "The combined list has exactly 16 edges and specifies every adjacency on the fixed vertex set.",
+      "definitions": "The extension uses one edge between the two new vertices and four joins to the core.",
+      "dependencies": "The list relationship and symmetric simple-graph construction define the complete extension.",
+      "hypotheses": "The extension edges are distinct from each other and from the original edges.",
+      "nonvacuity": "Reading the independent construction produces the same joins and no added adjacency outside the specified sets.",
+      "quantifiers": "Every added edge is prescribed by its endpoints, so there is no choice of a more convenient graph.",
+      "scope_and_credit": "The added edges are those of the order 8 example in Weiss's fixed first revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty edge set is included as a choice but disconnects these graphs.",
+      "clause": "count",
+      "conclusion": "The first conjunct requires exactly 32768 connected spanning subgraphs.",
+      "definitions": "A connecting subset is counted once as a graph H included in the example and satisfying Connected.",
+      "dependencies": "Connectedness is checked by reachability and the exact cardinality corresponds to the finite edge subset count.",
+      "hypotheses": "No relabeling quotient is imposed on individual spanning subgraphs. These are distinct labeled edge subsets.",
+      "nonvacuity": "Direct enumeration and an independent component recurrence both give 32768 connecting subsets.",
+      "quantifiers": "Every subset of the fixed edge set is tested for connectivity on all original vertices.",
+      "scope_and_credit": "This reproduces the connecting count in the order 8 example in Weiss's fixed first revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the empty spanning subgraph and the graph with all edges are included.",
+      "clause": "total",
+      "conclusion": "The total number is exactly 65536, the power of two for 16 actual edges.",
+      "definitions": "Each admissible unordered edge may be in or out independently.",
+      "dependencies": "The correspondence between graphs and retained unordered edge sets proves the total count formula.",
+      "hypotheses": "There are no repeated undirected edges in the specified graph after symmetrizing the list.",
+      "nonvacuity": "The independent construction has 16 edges and direct enumeration visited 65536 subsets.",
+      "quantifiers": "The second conjunct counts every spanning graph on the example's original vertex set.",
+      "scope_and_credit": "This matches the total stated beside the order 8 example in Weiss's fixed first revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5003eb99f65b8a18b2fe0e4a95b8a349b1446c1ad80344b6cfaa437f82f87f6f",
+  "repository": "lean4human/L4H-20261226-062317-BEAA-WeissEightSpanning",
+  "reviewer_operation": "site-review-P6UvvM8XG7orpdONAV39KT5FjtgHJRwja8Ms54fAcl0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eleven-edge path-based core receives five new edges. I independently reconstructed the exact labeled graph and counted 32768 connected subsets in 65536 choices by both direct enumeration and a component recurrence. The target supplies a verifiable attaining graph using the shared six-vertex core and the exact denominator and numerator forced by its specified attachments.",
+  "source_digest": "e5d37935452628992b041722dc165d74fbabf0b7b6724406478c77b709c80f79",
+  "target_id": "proposition"
+}
